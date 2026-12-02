@@ -56,6 +56,7 @@ import androidx.compose.material.icons.rounded.Pin
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.Swipe
 import androidx.compose.material.icons.rounded.ViewCarousel
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -96,6 +97,7 @@ import me.weishu.kernelsu.ui.component.material.TopBarBackButton
 import me.weishu.kernelsu.ui.component.material.expressiveTopAppBarColors
 import me.weishu.kernelsu.ui.theme.ColorMode
 import me.weishu.kernelsu.ui.theme.keyColorOptions
+import me.weishu.kernelsu.ui.theme.themePresets
 import me.weishu.kernelsu.ui.theme.rememberKernelSUColorScheme
 import kotlin.math.roundToInt
 
@@ -146,6 +148,26 @@ fun ColorPaletteScreenMaterial(
                     paletteStyle = colorStyle,
                     colorSpec = colorSpec,
                 )
+            }
+
+            // 命名主题：一次把主色、调色板风格、明暗模式都设好
+            item {
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    items(themePresets) { preset ->
+                        AssistChip(
+                            onClick = {
+                                actions.onSetKeyColor(preset.keyColor.toInt())
+                                actions.onSetColorStyle(preset.paletteStyle)
+                                actions.onSetColorMode(ColorMode.fromValue(preset.colorMode))
+                            },
+                            label = { Text(preset.name) }
+                        )
+                    }
+                }
             }
 
             item {
